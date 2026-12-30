@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js build output
+apps/web/.next/
+apps/web/out/
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
+
+# Local uploads and private dispute evidence
+apps/api/uploads/
+apps/api/private-uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testing & coverage
+coverage/
+.vitest/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Deployment metadata
+.vercel/
+
+# Security-sensitive files
+*.pem
+*.key
+
+# Coverage and generated output
+dist/
+build/
+coverage/
+
+# Local database and temporary files
+*.sqlite
+*.db
+*.tmp
+
+# Build caches and TypeScript metadata
+.turbo/
+*.tsbuildinfo

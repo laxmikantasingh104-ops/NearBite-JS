@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: nearbite-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm --workspace @nearbite/api run start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: TRUST_PROXY
+        value: 1
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: COOKIE_SECURE
+        value: true
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: EMAIL_PROVIDER
+        value: console
+      - key: STORAGE_PROVIDER
+        value: cloudinary
+      - key: MAP_PROVIDER
+        value: maptiler
+      - key: MAP_TILE_URL
+        sync: false
+      - key: MAP_TILE_ATTRIBUTION
+        sync: false

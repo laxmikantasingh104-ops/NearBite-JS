@@ -1,0 +1,30 @@
+{
+  "name": "nearbite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NearBite - Local food discovery platform (Find food. Find nearby.)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:api": "npm --workspace @nearbite/api run dev",
+    "dev:web": "npm --workspace @nearbite/web run dev",
+    "start:api": "npm --workspace @nearbite/api run start",
+    "start:web": "npm --workspace @nearbite/web run start",
+    "build": "npm --workspace @nearbite/web run build",
+    "test": "npm --workspace @nearbite/api run test",
+    "lint": "npm --workspace @nearbite/api run lint && npm --workspace @nearbite/web run lint",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "license": "MIT",
+  "overrides": {
+    "next": {}
+  }
+}
